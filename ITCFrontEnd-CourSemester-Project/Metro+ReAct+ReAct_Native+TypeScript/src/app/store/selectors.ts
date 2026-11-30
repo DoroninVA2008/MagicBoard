@@ -1,1 +1,8 @@
-export { selectBleState, selectBleStatus, selectBattery, selectIsPlaying } from '@/features/ble'
+import { BleFeature } from '@/features/ble'
+
+export const {
+  selectBleState,
+  selectBleStatus,
+  selectBattery,
+  selectIsPlaying,
+} = BleFeature.selectors

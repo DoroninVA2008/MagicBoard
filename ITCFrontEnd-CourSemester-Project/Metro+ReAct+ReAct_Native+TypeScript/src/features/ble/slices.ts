@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { BoardState, BleStatus } from '@/entities/board'
+import type { BoardState, BleStatus } from '@/features/ble/types'
 
 const bleInitial: BoardState = {
   status: 'idle',
@@ -9,7 +9,7 @@ const bleInitial: BoardState = {
   isPlaying: false,
 }
 
-export const bleSlice = createSlice({
+export const { reducer, actions, name } = createSlice({
   name: 'ble',
   initialState: bleInitial,
   reducers: {
@@ -28,5 +28,5 @@ export const bleSlice = createSlice({
   },
 })
 
-export const { patchBoardState, setStatus, setBattery, resetBoard } = bleSlice.actions
-export const bleReducer = bleSlice.reducer
+// export const { patchBoardState, setStatus, setBattery, resetBoard } = bleSlice.actions
+// export const bleReducer = bleSlice.reducer

@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import React, { type FC, useEffect, useCallback } from 'react'
 import { AppState } from 'react-native'
 import { useSelector, useDispatch } from 'react-redux'
 import { takeLatest, call } from 'redux-saga/effects'
@@ -6,15 +6,15 @@ import { bleService } from '@/entities/board/ble'
 import type { AppDispatch } from '@/app/store'
 import { BLE_SEND_COMMAND, BLE_SEEK, BleCommand } from '@/features/ble/types'
 import { patchBoardState } from '@/features/ble/slices'
-import { selectBleState } from '@/features/ble/selectors'
+import { selectors } from '@/features/ble/selectors'
 
-export const useBle = () => {
-  const state = useSelector(selectBleState)
+export const useBle: React.FC = () => {
+  const state = useSelector(selectors.selectBleState)
   const dispatch = useDispatch<AppDispatch>()
 
   useEffect(() => {
     const unsub = bleService.subscribe((patch) => {
-      dispatch(patchBoardState(patch))
+      dispatch(actions.patchBoardState(patch))
     })
     const sub = AppState.addEventListener('change', (a) => {
       if (a === 'active') bleService.onAppResume()

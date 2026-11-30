@@ -1,6 +1,21 @@
-import type { RootState } from '@/app/store'
+import { createSelector } from '@reduxjs/toolkit'
+import { name } from '@/features/ble/slices'
+import type { BoardState } from '@/features/ble/types'
 
-export const selectBleState = (state: RootState) => state.ble
-export const selectBleStatus = (state: RootState) => state.ble.status
-export const selectBattery = (state: RootState) => state.ble.battery
-export const selectIsPlaying = (state: RootState) => state.ble.isPlaying
+type BleFeatureState = {
+    [name]: BoardState
+}
+
+const root = (state: BleFeatureState) => state[name];
+
+const selectBleState = createSelector([root], rootData => rootData) // rootData.ble
+const selectBleStatus = createSelector([root], rootData => rootData.status)
+const selectBattery = createSelector([root], rootData => rootData.battery)
+const selectIsPlaying = createSelector([root], rootData => rootData.isPlaying)
+
+export const selectors = {
+    selectBleState,
+    selectBleStatus,
+    selectBattery,
+    selectIsPlaying
+}

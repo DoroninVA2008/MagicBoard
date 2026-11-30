@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import React, { type FC, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setTales, type RootState, type AppDispatch } from '@/app/store'
 import { TALES_RESPONSE } from '../../../../mocks/db.ts' // /mocks/db.ts
 
-export const useTale = () => {
+export const useTale: React.FC = () => {
   const { dataSheet, dataTale, loading, error } = useSelector(
     (s: RootState) => s.tales,
   )
