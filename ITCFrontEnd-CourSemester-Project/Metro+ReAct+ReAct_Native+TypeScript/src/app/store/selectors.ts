@@ -1,4 +1,5 @@
 import { BleFeature } from '@/features/ble'
+import { TalesFeature } from '@/features/tales'
 
 export const {
   selectBleState,
@@ -6,3 +7,11 @@ export const {
   selectBattery,
   selectIsPlaying,
 } = BleFeature.selectors
+
+export const {
+  selectTalesState,
+  selectTalesData,
+  selectDataSheet,
+  selectTalesLoading,
+  selectTalesError,
+} = TalesFeature.selectors

@@ -8,7 +8,7 @@ import BluetoothIcon from '#/images/bluetooth.svg'
 import BlueToothIcon from '#/images/bluetooth-icon.svg'
 import { PlayerButton } from '@/widgets/playton'
 import { Footer } from '@/widgets/footer'
-import { useBle } from '@/features/ble'
+import { BleFeature } from '@/features/ble'
 import { ConnectionModal } from '@/widgets/connection'
 import type { TaleListProps } from '@/pages/management/ui'
 import { styles } from '@/pages/management/ui/styles'
@@ -22,9 +22,9 @@ export const Management = ({ route }: TaleListProps) => {
     author = 'Unknown Author',
   } = route.params || {};
 
-  const dateLogin = new Date().getHours();
-  const { status, battery, progress, duration, isPlaying, sendCommand, seek } = useBle();
-  const [showConnect, setShowConnect] = useState(false);
+  const dateLogin = new Date().getHours()
+  const { status, battery, progress, duration, isPlaying, sendCommand, seek } = BleFeature.useBle()
+  const [showConnect, setShowConnect] = useState(false)
 
   // Проверяем, выбрана ли сказка. Если нет — плеер не показываем.
   const isTaleSelected = name !== 'Unknown Tale' && author !== 'Unknown Author';

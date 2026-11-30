@@ -1,4 +1,4 @@
-import React, { type FC, useEffect, useCallback } from 'react'
+import { useEffect, useCallback } from 'react'
 import { AppState } from 'react-native'
 import { useSelector, useDispatch } from 'react-redux'
 import { takeLatest, call } from 'redux-saga/effects'
@@ -8,7 +8,7 @@ import { BLE_SEND_COMMAND, BLE_SEEK, BleCommand } from '@/features/ble/types'
 import { patchBoardState } from '@/features/ble/slices'
 import { selectors } from '@/features/ble/selectors'
 
-export const useBle: React.FC = () => {
+export const useBle = () => {
   const state = useSelector(selectors.selectBleState)
   const dispatch = useDispatch<AppDispatch>()
 

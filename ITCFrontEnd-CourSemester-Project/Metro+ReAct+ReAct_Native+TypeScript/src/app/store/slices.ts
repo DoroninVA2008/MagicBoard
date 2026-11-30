@@ -1,10 +1,10 @@
 import { combineReducers } from '@reduxjs/toolkit'
 import { BleFeature } from '@/features/ble'
-import { talesSlice } from '@/features/tales'
+import { TalesFeature } from '@/features/tales'
 
 export const slices = {
   ...BleFeature.reducer,
-    ...talesSlice.reducer,
+  ...TalesFeature.reducer,
 } as const
 
 export const rootReducer = combineReducers(slices)

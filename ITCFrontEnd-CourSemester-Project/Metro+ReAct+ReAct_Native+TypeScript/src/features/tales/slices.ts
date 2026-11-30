@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { Tale, TalesState } from '@/features/tales'
+import type { Tale, TalesState } from '@/features/tales/types'
 
 const talesInitial: TalesState = {
   dataSheet: 'Сказки',
@@ -12,6 +12,10 @@ export const talesSlice = createSlice({
   name: 'tales',
   initialState: talesInitial,
   reducers: {
+    fetchTales(state) {
+      state.loading = true
+      state.error = null
+    },
     setTales(state, action: PayloadAction<{ dataSheet: string; dataTale: Tale[] }>) {
       state.dataSheet = action.payload.dataSheet
       state.dataTale = action.payload.dataTale
@@ -28,4 +32,5 @@ export const talesSlice = createSlice({
   },
 })
 
-export const { setTales, setLoading, setError } = talesSlice.actions
+export const { name, reducer, actions } = talesSlice
+export const { fetchTales, setTales, setLoading, setError } = talesSlice.actions

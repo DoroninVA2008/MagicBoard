@@ -1,8 +1,16 @@
 export type { Tale, TaleHeader, TalesResponse, TalesState } from '@/features/tales/types'
-export * from '@/features/tales/selectors'
-export { talesSlice, setTales, setLoading, setError } from '@/features/tales/slices'
-import { useTale } from '@/features/tales/sagas'
+import { reducer, actions, name } from '@/features/tales/slices'
+import { selectors } from '@/features/tales/selectors'
+import { talesSaga, useTale } from '@/features/tales/sagas'
 
 export const TalesFeature = {
-    useTale,
+  reducer: {
+    [name]: reducer,
+  },
+  actions: {
+    ...actions,
+  },
+  rootSaga: talesSaga,
+  selectors,
+  useTale,
 }
