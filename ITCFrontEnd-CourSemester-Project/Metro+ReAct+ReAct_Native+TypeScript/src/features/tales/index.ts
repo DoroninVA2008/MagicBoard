@@ -1,4 +1,11 @@
-export type { Tale, TaleHeader, TalesResponse, TalesState } from '@/features/tales/types'
+export type {
+  Tale,
+  TaleHeader,
+  TalesResponse,
+  TalesState,
+  TalesStackParamList,
+} from '@/features/tales/types'
+
 import { reducer, actions, name } from '@/features/tales/slices'
 import { selectors } from '@/features/tales/selectors'
 import { talesSaga, useTale } from '@/features/tales/sagas'

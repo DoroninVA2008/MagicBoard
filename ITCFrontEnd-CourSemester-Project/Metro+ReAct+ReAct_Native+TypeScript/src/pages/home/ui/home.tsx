@@ -1,41 +1,37 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { Tale } from '@/views/tale/ui'
 import { Footer } from '@/widgets/footer'
 import { SearPut } from '@/views/searput'
 import { COLORS } from '@/constant'
-import { TalesFeature } from '@/features/tales'
+import { TalesFeature, type Tale as TaleItem, type TalesStackParamList } from '@/features/tales'
 import { BackgroundSun } from '@/views/background/Sun'
 import { BackgroundMoon } from '@/views/background/Moon'
-import { filterTales } from '@/shared/filput'
 import { styles } from '@/pages/home/ui/styles'
 
 export default () => {
-  const { dataSheet, dataTale } = TalesFeature.useTale()
-  const navigation = useNavigation<any>()
+  const { dataSheet, filteredTales, query, setQuery } = TalesFeature.useTale()
+  const navigation = useNavigation<NativeStackNavigationProp<TalesStackParamList>>()
   const dateLogin = new Date().getHours()
-
-  const [query, setQuery] = useState('')
-
-  const filtered = filterTales(dataTale, query)
+  const isDay = dateLogin < 19 && dateLogin > 7
 
   return (
-    <View style={{
-      flex: 1,
-      backgroundColor:
-        (dateLogin < 19 && dateLogin > 7)
-          ? COLORS.HOME_BACKGROUND_SUN
-          : COLORS.HOME_BACKGROUND_MOON
-    }}>
-      {(dateLogin < 19 && dateLogin > 7) ? <BackgroundSun /> : <BackgroundMoon />}
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: isDay ? COLORS.HOME_BACKGROUND_SUN : COLORS.HOME_BACKGROUND_MOON,
+      }}
+    >
+      {isDay ? <BackgroundSun /> : <BackgroundMoon />}
 
       <View style={{ marginTop: 40, marginBottom: 10 }}>
         <SearPut value={query} onChangeText={setQuery} />
       </View>
 
       <ScrollView>
-        <View style={{ marginTop: 20, marginHorizontal: "6%" }}>
+        <View style={{ marginTop: 20, marginHorizontal: '6%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={styles.text}>{`${dataSheet}`}</Text>
             <Text style={styles.text}>Все</Text>
@@ -46,20 +42,25 @@ export default () => {
             contentContainerStyle={{ columnGap: 20 }}
             style={{ marginVertical: 10 }}
           >
-            {filtered.map((item: any, index: number) => (
+            {filteredTales.map((item: TaleItem, index: number) => (
               <TouchableOpacity
                 key={item.id ? String(item.id) : `${item.name}-${index}`}
                 onPress={() => {
-                  navigation.navigate("TaleScreen", {
+                  navigation.navigate('TaleScreen', {
                     id: item.id,
                     inDev: item.inDev,
                     imageUrl: item.imageUrl,
                     name: item.name,
-                    author: item.author
+                    author: item.author,
                   })
                 }}
               >
-                <Tale inDev={item.inDev} imageUrl={item.imageUrl} name={item.name} author={item.author} />
+                <Tale
+                  inDev={item.inDev}
+                  imageUrl={item.imageUrl}
+                  name={item.name}
+                  author={item.author}
+                />
               </TouchableOpacity>
             ))}
           </ScrollView>

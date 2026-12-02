@@ -1,5 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import { View, Text, Image, TouchableOpacity } from 'react-native'
+import { useSelector, useDispatch } from 'react-redux'
+import type { AppDispatch } from '@/app/store'
 import { COLORS } from '@/constant'
 import { BackgroundSun } from '@/views/background/Sun'
 import { BackgroundMoon } from '@/views/background/Moon'
@@ -8,7 +10,7 @@ import BluetoothIcon from '#/images/bluetooth.svg'
 import BlueToothIcon from '#/images/bluetooth-icon.svg'
 import { PlayerButton } from '@/widgets/playton'
 import { Footer } from '@/widgets/footer'
-import { BleFeature } from '@/features/ble'
+import { type BleCommand, BleFeature } from '@/features/ble'
 import { ConnectionModal } from '@/widgets/connection'
 import type { TaleListProps } from '@/pages/management/ui'
 import { styles } from '@/pages/management/ui/styles'
@@ -17,14 +19,29 @@ export const Management = ({ route }: TaleListProps) => {
   const {
     id = 0,
     inDev = 'В разработке',
-    imageUrl = 'https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg',
+    imageUrl = 'https://radionetplus.ru',
     name = 'Unknown Tale',
     author = 'Unknown Author',
   } = route.params || {};
 
   const dateLogin = new Date().getHours()
-  const { status, battery, progress, duration, isPlaying, sendCommand, seek } = BleFeature.useBle()
+  const dispatch = useDispatch<AppDispatch>()
+  const { status, battery, isPlaying } = useSelector(BleFeature.selectors.selectBleState)
   const [showConnect, setShowConnect] = useState(false)
+
+  const handleSendCommand = useCallback(
+    (cmd: BleCommand) => {
+      dispatch(BleFeature.actions.sendCommand(cmd))
+    },
+    [dispatch],
+  )
+
+  const handleSeek = useCallback(
+    (ms: number) => {
+      dispatch(BleFeature.actions.seek(ms))
+    },
+    [dispatch],
+  )
 
   // Проверяем, выбрана ли сказка. Если нет — плеер не показываем.
   const isTaleSelected = name !== 'Unknown Tale' && author !== 'Unknown Author';
@@ -92,8 +109,8 @@ export const Management = ({ route }: TaleListProps) => {
               <View style={{ marginHorizontal: 'auto', marginTop: 15 }}>
                 <PlayerButton
                   taleId={id}
-                  onCommand={sendCommand}
-                  onSeek={seek}
+                  onCommand={handleSendCommand}
+                  onSeek={handleSeek}
                   isPlaying={isPlaying}
                 />
               </View>
@@ -106,4 +123,4 @@ export const Management = ({ route }: TaleListProps) => {
       <Footer />
     </View>
   );
-};
+}

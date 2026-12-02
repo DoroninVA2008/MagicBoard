@@ -1,7 +1,8 @@
+import React, { type FC } from 'react'
 import Cloud from '#/images/cloud.svg'
 import Sun from '#/images/sun.svg'
 
-export const BackgroundSun = () => {
+export const BackgroundSun: React.FC = () => {
     return (
         <>
             <Sun

@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { put, takeLatest } from 'redux-saga/effects'
 import type { AppDispatch } from '@/app/store/types'
 import { TALES_RESPONSE } from '../../../mocks/db'
-import { fetchTales, setTales, setError } from '@/features/tales/slices'
-import { selectTalesState } from '@/features/tales/selectors'
+import { fetchTales, setTales, setSearchQuery, setError } from '@/features/tales/slices'
+import { selectTalesState, selectFilteredTales } from '@/features/tales/selectors'
 
 function* handleFetchTales() {
   try {
@@ -25,12 +25,28 @@ export function* talesSaga() {
 }
 
 export const useTale = () => {
-  const { dataSheet, dataTale, loading, error } = useSelector(selectTalesState)
+  const { dataSheet, dataTale, searchQuery, loading, error } = useSelector(selectTalesState)
+  const filteredTales = useSelector(selectFilteredTales)
   const dispatch = useDispatch<AppDispatch>()
 
   useEffect(() => {
     dispatch(fetchTales())
   }, [dispatch])
 
-  return { dataSheet, dataTale, loading, error }
+  const setQuery = useCallback(
+    (value: string) => {
+      dispatch(setSearchQuery(value))
+    },
+    [dispatch],
+  )
+
+  return {
+    dataSheet,
+    dataTale,
+    filteredTales,
+    query: searchQuery,
+    setQuery,
+    loading,
+    error,
+  }
 }

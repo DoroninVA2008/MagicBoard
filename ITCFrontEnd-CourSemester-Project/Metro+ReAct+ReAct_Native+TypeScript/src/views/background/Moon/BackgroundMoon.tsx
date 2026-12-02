@@ -1,7 +1,8 @@
+import React, { type FC } from 'react'
 import Star from '#/images/star.svg'
 import Moon from '#/images/moon.svg'
 
-export const BackgroundMoon = () => {
+export const BackgroundMoon: React.FC = () => {
     return (
         <>
             <Moon
@@ -65,5 +66,5 @@ export const BackgroundMoon = () => {
                 style={{position: 'absolute', left: '76%', top: '85%'}}
             />
         </>
-    );
-};
+    )
+}

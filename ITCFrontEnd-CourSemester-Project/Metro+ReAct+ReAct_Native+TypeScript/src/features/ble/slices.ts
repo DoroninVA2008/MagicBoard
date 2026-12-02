@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { BoardState, BleStatus } from '@/features/ble/types'
+import type { BoardState, BleStatus, BleCommand } from '@/features/ble'
 
 const bleInitial: BoardState = {
   status: 'idle',
@@ -25,8 +25,8 @@ export const { reducer, actions, name } = createSlice({
     resetBoard(state) {
       Object.assign(state, bleInitial)
     },
+    // Триггеры для саг (редьюсер стор не меняет, но экшен попадает в saga middleware)
+    sendCommand(_state, _action: PayloadAction<BleCommand>) {},
+    seek(_state, _action: PayloadAction<number>) {},
   },
 })
-
-// export const { patchBoardState, setStatus, setBattery, resetBoard } = bleSlice.actions
-// export const bleReducer = bleSlice.reducer

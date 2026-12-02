@@ -1,66 +1,95 @@
-import { useEffect, useCallback } from 'react'
-import { AppState } from 'react-native'
+import { useCallback } from 'react'
+import { AppState, AppStateStatus } from 'react-native'
 import { useSelector, useDispatch } from 'react-redux'
-import { takeLatest, call } from 'redux-saga/effects'
-import { bleService } from '@/entities/board/ble'
+import { eventChannel, EventChannel } from 'redux-saga'
+import { takeLatest, call, put, take, fork, cancelled } from 'redux-saga/effects'
+import type { PayloadAction } from '@reduxjs/toolkit'
 import type { AppDispatch } from '@/app/store'
-import { BLE_SEND_COMMAND, BLE_SEEK, BleCommand } from '@/features/ble/types'
-import { patchBoardState } from '@/features/ble/slices'
+import { bleService } from '@/entities/board/ble'
+import { actions } from '@/features/ble/slices'
 import { selectors } from '@/features/ble/selectors'
+import type { BleCommand, BoardState } from '@/features/ble'
+
+function createBlePatchChannel(): EventChannel<Partial<BoardState>> {
+  return eventChannel((emit) => {
+    const unsub = bleService.subscribe((patch) => {
+      emit(patch)
+    })
+    return () => unsub()
+  })
+}
+
+function createAppStateChannel(): EventChannel<AppStateStatus> {
+  return eventChannel((emit) => {
+    const sub = AppState.addEventListener('change', (nextState) => {
+      emit(nextState)
+    })
+    return () => sub.remove()
+  })
+}
+
+function* watchBlePatches(): Generator {
+  const channel: EventChannel<Partial<BoardState>> = yield call(createBlePatchChannel)
+  try {
+    while (true) {
+      const patch: Partial<BoardState> = yield take(channel)
+      yield put(actions.patchBoardState(patch))
+    }
+  } finally {
+    if (yield cancelled()) {
+      channel.close()
+    }
+  }
+}
+
+function* watchAppResume(): Generator {
+  const channel: EventChannel<AppStateStatus> = yield call(createAppStateChannel)
+  try {
+    while (true) {
+      const appState: AppStateStatus = yield take(channel)
+      if (appState === 'active') {
+        yield call([bleService, bleService.onAppResume])
+      }
+    }
+  } finally {
+    if (yield cancelled()) {
+      channel.close()
+    }
+  }
+}
+
+function* handleSendCommand(action: PayloadAction<BleCommand>): Generator {
+  yield call([bleService, bleService.send], action.payload)
+}
+
+function* handleSeek(action: PayloadAction<number>): Generator {
+  yield call([bleService, bleService.seek], action.payload)
+}
+
+export function* bleSaga(): Generator {
+  yield fork(watchBlePatches)
+  yield fork(watchAppResume)
+  yield takeLatest(actions.sendCommand.type, handleSendCommand)
+  yield takeLatest(actions.seek.type, handleSeek)
+}
 
 export const useBle = () => {
   const state = useSelector(selectors.selectBleState)
   const dispatch = useDispatch<AppDispatch>()
 
-  useEffect(() => {
-    const unsub = bleService.subscribe((patch) => {
-      dispatch(actions.patchBoardState(patch))
-    })
-    const sub = AppState.addEventListener('change', (a) => {
-      if (a === 'active') bleService.onAppResume()
-    })
-    return () => {
-      unsub()
-      sub.remove()
-    }
-  }, [dispatch])
-
   const sendCommand = useCallback(
     (cmd: BleCommand) => {
-      dispatch(bleSendCommand(cmd))
+      dispatch(actions.sendCommand(cmd))
     },
     [dispatch],
   )
 
   const seek = useCallback(
     (ms: number) => {
-      dispatch(bleSeek(ms))
+      dispatch(actions.seek(ms))
     },
     [dispatch],
   )
 
   return { ...state, sendCommand, seek }
-}
-
-export const bleSendCommand = (cmd: BleCommand) => ({
-  type: BLE_SEND_COMMAND,
-  payload: cmd,
-})
-
-export const bleSeek = (ms: number) => ({
-  type: BLE_SEEK,
-  payload: ms,
-})
-
-function* handleSendCommand(action: { payload: BleCommand }): Generator {
-  yield call(bleService.send, action.payload)
-}
-
-function* handleSeek(action: { payload: number }): Generator {
-  yield call(bleService.seek, action.payload)
-}
-
-export function* bleSaga() {
-  yield takeLatest(BLE_SEND_COMMAND, handleSendCommand)
-  yield takeLatest(BLE_SEEK, handleSeek)
 }

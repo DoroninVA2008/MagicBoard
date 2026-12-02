@@ -3,10 +3,10 @@ const dateLogin = new Date().getHours()
 export const COLORS = {
     TEXT: (dateLogin < 19 && dateLogin > 7) ? "#181818" : "#EFEFEF",
     BLACK_TEXT: "#181818",
-    // WHITE_TEXT: "#FFFFFF",
-    // HEADER_BACKGROUND: "#D9D9D9",
-    // FOOTER_BACKGROUND: "#E9E9E9",
-    // BUTTON_BACKGROUND: "#6e6e6e",
+    /* WHITE_TEXT: "#FFFFFF",
+    HEADER_BACKGROUND: "#D9D9D9",
+    FOOTER_BACKGROUND: "#E9E9E9",
+    BUTTON_BACKGROUND: "#6e6e6e", */
     HOME_BACKGROUND_SUN: "#89ccff",
     HOME_BACKGROUND_MOON: "#171A62",
     AUTOR_TEXT: (dateLogin < 19 && dateLogin > 7) ? "#666666" : "#D9D9D9",

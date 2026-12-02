@@ -4,6 +4,7 @@ import type { Tale, TalesState } from '@/features/tales/types'
 const talesInitial: TalesState = {
   dataSheet: 'Сказки',
   dataTale: [],
+  searchQuery: '',
   loading: false,
   error: null,
 }
@@ -22,6 +23,9 @@ export const talesSlice = createSlice({
       state.loading = false
       state.error = null
     },
+    setSearchQuery(state, action: PayloadAction<string>) {
+      state.searchQuery = action.payload
+    },
     setLoading(state, action: PayloadAction<boolean>) {
       state.loading = action.payload
     },
@@ -33,4 +37,4 @@ export const talesSlice = createSlice({
 })
 
 export const { name, reducer, actions } = talesSlice
-export const { fetchTales, setTales, setLoading, setError } = talesSlice.actions
+export const { fetchTales, setTales, setSearchQuery, setLoading, setError } = talesSlice.actions

@@ -9,6 +9,9 @@ export type BoardState = {
   isPlaying: boolean
   deviceName?: string
 }
+export type BleFeatureState = {
+  [name]: BoardState
+}
 
 export const BLE_SEND_COMMAND = 'ble/sendCommand' as const
 export const BLE_SEEK = 'ble/seek' as const

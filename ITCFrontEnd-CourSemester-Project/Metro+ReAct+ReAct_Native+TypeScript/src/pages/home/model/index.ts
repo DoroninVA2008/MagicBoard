@@ -1,1 +1,0 @@
-export { useTale } from '@/pages/home/model/use-tale'

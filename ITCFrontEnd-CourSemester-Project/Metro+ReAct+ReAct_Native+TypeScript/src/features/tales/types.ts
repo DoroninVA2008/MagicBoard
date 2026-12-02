@@ -19,6 +19,11 @@ export interface TalesResponse {
 export interface TalesState {
   dataSheet: string
   dataTale: Tale[]
+  searchQuery: string
   loading: boolean
   error: string | null
+}
+
+export type TalesStackParamList = {
+  TaleScreen: Tale
 }
