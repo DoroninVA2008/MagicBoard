@@ -1,6 +1,8 @@
 export interface PlayerButtonProps {
-  taleId?: number;
-  onCommand?: (cmd: string) => void;
-  onSeek?: (ms: number) => void;
-  isPlaying?: boolean;
+  taleId?: number
+  audioUrl?: string
+  routePoints?: RoutePoint[]
+  onCommand?: (cmd: BleCommand) => void
+  onSeek?: (ms: number) => void
+  isPlaying?: boolean
 }

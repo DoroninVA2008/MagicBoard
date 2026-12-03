@@ -6,12 +6,22 @@ const API = axios.create({
   timeout: API_CONFIG.TIMEOUT,
 })
 
-export const getData = async () => {
+export const getTalesList = async () => {
   try {
     const response = await API.get(API_CONFIG.ENDPOINTS.TALES)
     return response.data
   } catch (error) {
-    console.error('Ошибка загрузки данных:', error)
+    console.error('Ошибка загрузки списка сказок:', error)
     return []
+  }
+}
+
+export const getStoryRoute = async (id: number) => {
+  try {
+    const response = await API.get(API_CONFIG.ENDPOINTS.STORY_BY_ID(id))
+    return response.data
+  } catch (error) {
+    console.error(`Ошибка загрузки маршрута сказки #${id}:`, error)
+    return null
   }
 }

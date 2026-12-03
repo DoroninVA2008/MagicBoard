@@ -25,7 +25,6 @@ export const { reducer, actions, name } = createSlice({
     resetBoard(state) {
       Object.assign(state, bleInitial)
     },
-    // Триггеры для саг (редьюсер стор не меняет, но экшен попадает в saga middleware)
     sendCommand(_state, _action: PayloadAction<BleCommand>) {},
     seek(_state, _action: PayloadAction<number>) {},
   },

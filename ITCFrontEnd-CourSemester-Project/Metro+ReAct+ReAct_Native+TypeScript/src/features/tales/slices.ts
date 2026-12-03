@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { Tale, TalesState } from '@/features/tales/types'
+import type { Tale, TalesState, StoryDetails } from '@/features/tales/types'
 
 const talesInitial: TalesState = {
   dataSheet: 'Сказки',
   dataTale: [],
+  currentStory: null,
   searchQuery: '',
   loading: false,
   error: null,
@@ -23,6 +24,16 @@ export const talesSlice = createSlice({
       state.loading = false
       state.error = null
     },
+    fetchStoryById(state, _action: PayloadAction<number>) {
+      state.loading = true
+      state.error = null
+      state.currentStory = null
+    },
+    setCurrentStory(state, action: PayloadAction<StoryDetails | null>) {
+      state.currentStory = action.payload
+      state.loading = false
+      state.error = null
+    },
     setSearchQuery(state, action: PayloadAction<string>) {
       state.searchQuery = action.payload
     },
@@ -37,4 +48,12 @@ export const talesSlice = createSlice({
 })
 
 export const { name, reducer, actions } = talesSlice
-export const { fetchTales, setTales, setSearchQuery, setLoading, setError } = talesSlice.actions
+export const {
+  fetchTales,
+  setTales,
+  fetchStoryById,
+  setCurrentStory,
+  setSearchQuery,
+  setLoading,
+  setError,
+} = talesSlice.actions

@@ -1,27 +1,97 @@
 {
-    "tale": [
-        {
-            "forName": "Для всей семьи",
-            "InDev": "В разработке",
-            "linkAll": "https://"
-        },
-        {
-            "id": 1,
-            "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
-            "name": "Красная шапочка",
-            "author": "Шарль Перро"
-        },
-        {
-            "id": 2,
-            "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
-            "name": "Винни-Пух",
-            "author": "Алан Милн"
-        },
-        {
-            "id": 3,
-            "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
-            "name": "Золотой ключик",
-            "author": "Алексей Толстой"
-        }
+  "tale": [
+    {
+      "forName": "Для всей семьи",
+      "InDev": "В разработке",
+      "linkAll": "https://"
+    },
+    {
+      "id": 1,
+      "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
+      "name": "Красная шапочка",
+      "author": "Шарль Перро"
+    },
+    {
+      "id": 2,
+      "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+      "name": "Винни-Пух",
+      "author": "Алан Милн"
+    },
+    {
+      "id": 3,
+      "imageUrl": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+      "name": "Золотой ключик",
+      "author": "Алексей Толстой"
+    }
+  ],
+  "red-hood": {
+    "id": 1,
+    "title": "Красная Шапочка",
+    "author": "Шарль Перро",
+    "description": "Интерактивная история о приключении в лесу.",
+    "audio_url": "",
+    "cover_url": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
+    "map_url": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
+    "route": [
+      { "t": 0, "x": 10, "y": 10, "event": "Начало: Описание Красной Шапочки" },
+      { "t": 72000, "x": 40, "y": 50, "event": "Дом: Мама дает корзинку (1:12)" },
+      { "t": 126000, "x": 100, "y": 120, "event": "Лес: Встреча с Волком (2:06)" },
+      { "t": 180000, "x": 180, "y": 80, "event": "Поляна: Сбор цветов (3:00)" },
+      { "t": 240000, "x": 250, "y": 200, "event": "Домик бабушки: Прибытие (4:00)" },
+      { "t": 310000, "x": 280, "y": 280, "event": "Кульминация: \"Почему такие зубы?\" (5:10)" },
+      { "t": 348000, "x": 300, "y": 300, "event": "Финал: Спасение (5:48)" }
     ]
+  },
+  "stories/1": {
+    "id": 1,
+    "title": "Красная Шапочка",
+    "author": "Шарль Перро",
+    "description": "Интерактивная история о приключении в лесу.",
+    "audio_url": "",
+    "cover_url": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
+    "map_url": "https://www.radionetplus.ru/uploads/posts/2013-12/1387478876_krasivye-fotki-1.jpeg",
+    "route": [
+      { "t": 0, "x": 10, "y": 10, "event": "Начало: Описание Красной Шапочки" },
+      { "t": 72000, "x": 40, "y": 50, "event": "Дом: Мама дает корзинку (1:12)" },
+      { "t": 126000, "x": 100, "y": 120, "event": "Лес: Встреча с Волком (2:06)" },
+      { "t": 180000, "x": 180, "y": 80, "event": "Поляна: Сбор цветов (3:00)" },
+      { "t": 240000, "x": 250, "y": 200, "event": "Домик бабушки: Прибытие (4:00)" },
+      { "t": 310000, "x": 280, "y": 280, "event": "Кульминация: \"Почему такие зубы?\" (5:10)" },
+      { "t": 348000, "x": 300, "y": 300, "event": "Финал: Спасение (5:48)" }
+    ]
+  },
+  "stories/2": {
+    "id": 2,
+    "title": "Винни-Пух",
+    "author": "Алан Милн",
+    "description": "Приключения Винни-Пуха и его друзей в Стоакровом лесу.",
+    "audio_url": "",
+    "cover_url": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+    "map_url": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+    "route": [
+      { "t": 0, "x": 15, "y": 20, "event": "Начало: Домик Винни-Пуха" },
+      { "t": 30000, "x": 90, "y": 110, "event": "Высокий дуб с пчёлами (0:30)" },
+      { "t": 75000, "x": 150, "y": 140, "event": "Дом Пятачка: Воздушный шарик (1:15)" },
+      { "t": 135000, "x": 210, "y": 95, "event": "В гостях у Кролика (2:15)" },
+      { "t": 200000, "x": 265, "y": 220, "event": "Болото: Поиски хвоста Иа-Иа (3:20)" },
+      { "t": 260000, "x": 300, "y": 290, "event": "Финал: Праздник в Стоакровом лесу (4:20)" }
+    ]
+  },
+  "stories/3": {
+    "id": 3,
+    "title": "Золотой ключик",
+    "author": "Алексей Толстой",
+    "description": "Приключения Буратино и тайная дверца за очагом.",
+    "audio_url": "",
+    "cover_url": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+    "map_url": "https://www.radionetplus.ru/uploads/posts/2013-12/thumbs/1387478932_krasivye-fotki-1.jpg",
+    "route": [
+      { "t": 0, "x": 25, "y": 30, "event": "Начало: Каморка папы Карло" },
+      { "t": 30000, "x": 140, "y": 160, "event": "Кукольный театр Карабаса-Барабаса (0:30)" },
+      { "t": 90000, "x": 195, "y": 110, "event": "Страна Дураков: Лиса Алиса и Кот Базилио (1:30)" },
+      { "t": 155000, "x": 240, "y": 175, "event": "Домик Мальвины в лесу (2:35)" },
+      { "t": 220000, "x": 270, "y": 250, "event": "Пруд черепахи Тортилы: Золотой ключик (3:40)" },
+      { "t": 290000, "x": 300, "y": 300, "event": "Финал: Тайная дверца за очагом (4:50)" }
+    ]
+  }
 }

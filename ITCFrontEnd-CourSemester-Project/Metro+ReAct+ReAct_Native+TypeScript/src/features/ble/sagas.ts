@@ -8,7 +8,7 @@ import type { AppDispatch } from '@/app/store'
 import { bleService } from '@/entities/board/ble'
 import { actions } from '@/features/ble/slices'
 import { selectors } from '@/features/ble/selectors'
-import type { BleCommand, BoardState } from '@/features/ble'
+import type { BleCommand, BoardState } from '@/features/ble/types'
 
 function createBlePatchChannel(): EventChannel<Partial<BoardState>> {
   return eventChannel((emit) => {
@@ -75,6 +75,8 @@ export function* bleSaga(): Generator {
 
 export const useBle = () => {
   const state = useSelector(selectors.selectBleState)
+  const statusLabel = useSelector(selectors.selectStatusLabel)
+  const isConnected = useSelector(selectors.selectIsConnected)
   const dispatch = useDispatch<AppDispatch>()
 
   const sendCommand = useCallback(
@@ -91,5 +93,11 @@ export const useBle = () => {
     [dispatch],
   )
 
-  return { ...state, sendCommand, seek }
+  return {
+    ...state,
+    statusLabel,
+    isConnected,
+    sendCommand,
+    seek,
+  }
 }

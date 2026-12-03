@@ -1,6 +1,7 @@
-export type BleCommand = 'START' | 'PAUSE'
+export type BleCommand = 'START' | 'PAUSE' | string
 export type BlePatch = Partial<BoardState>
 export type BleStatus = 'idle' | 'scanning' | 'connecting' | 'connected' | 'disconnected' | 'error'
+
 export type BoardState = {
   status: BleStatus
   battery: number | null
@@ -9,8 +10,9 @@ export type BoardState = {
   isPlaying: boolean
   deviceName?: string
 }
+
 export type BleFeatureState = {
-  [name]: BoardState
+  ble: BoardState
 }
 
 export const BLE_SEND_COMMAND = 'ble/sendCommand' as const

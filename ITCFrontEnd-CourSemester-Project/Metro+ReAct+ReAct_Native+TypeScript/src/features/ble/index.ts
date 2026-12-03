@@ -1,4 +1,11 @@
-import * as types from '@/features/ble/types'
+export type {
+  BleCommand,
+  BlePatch,
+  BleStatus,
+  BoardState,
+  BleFeatureState,
+} from '@/features/ble/types'
+
 import { reducer, actions, name } from '@/features/ble/slices'
 import { selectors } from '@/features/ble/selectors'
 import { bleSaga, useBle } from '@/features/ble/sagas'

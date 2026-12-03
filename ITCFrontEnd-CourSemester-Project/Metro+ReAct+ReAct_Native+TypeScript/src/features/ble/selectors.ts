@@ -1,17 +1,36 @@
 import { createSelector } from '@reduxjs/toolkit'
 import { name } from '@/features/ble/slices'
-import type { BleFeatureState } from '@/features/ble'
+import type { BleFeatureState, BleStatus } from '@/features/ble/types'
 
-const root = (state: BleFeatureState) => state[name]
+const STATUS_LABELS: Record<BleStatus, string> = {
+  connected: 'Подключено',
+  connecting: 'Соединение…',
+  scanning: 'Поиск…',
+  disconnected: 'Отключено',
+  error: 'Ошибка',
+  idle: 'Не подключено',
+}
 
-const selectBleState = createSelector([root], (rootData) => rootData)
-const selectBleStatus = createSelector([root], (rootData) => rootData.status)
-const selectBattery = createSelector([root], (rootData) => rootData.battery)
-const selectIsPlaying = createSelector([root], (rootData) => rootData.isPlaying)
+export const selectBleState = (state: BleFeatureState) => state[name]
+export const selectBleStatus = (state: BleFeatureState) => state[name].status
+export const selectBattery = (state: BleFeatureState) => state[name].battery
+export const selectIsPlaying = (state: BleFeatureState) => state[name].isPlaying
+
+export const selectStatusLabel = createSelector(
+  [selectBleStatus],
+  (status) => STATUS_LABELS[status] ?? 'Не подключено',
+)
+
+export const selectIsConnected = createSelector(
+  [selectBleStatus],
+  (status) => status === 'connected' || status === 'connecting',
+)
 
 export const selectors = {
   selectBleState,
   selectBleStatus,
   selectBattery,
   selectIsPlaying,
+  selectStatusLabel,
+  selectIsConnected,
 }
