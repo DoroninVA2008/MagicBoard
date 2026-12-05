@@ -8,7 +8,7 @@ import { styles } from '@/views/searput/styles'
 export const SearPut: React.FC<SearPutProps> = ({
   value,
   onChangeText,
-  placeholder = 'поиск',
+  placeholder = 'Поиск',
 }) => {
   const inputRef = useRef<TextInput>(null)
   const [isFocused, setIsFocused] = useState(false)

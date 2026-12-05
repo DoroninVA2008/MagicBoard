@@ -8,7 +8,21 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "eslint src --no-cache",
+    "lint:fix": "eslint src --no-cache --fix",
+    "lint:styles": "stylelint \"src/**/*{styles,Styles}.{ts,tsx}\"",
+    "lint:all": "npm run lint && npm run lint:styles && npm run knip",
+    "knip": "knip",
+    "prepare": "husky install",
+    "check": "npm run lint && npm run knip"
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": [
+      "eslint --fix"
+    ],
+    "src/**/*{styles,Styles}.{ts,tsx}": [
+      "stylelint --fix"
+    ]
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
@@ -18,6 +32,7 @@
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
+    "@react-navigation/native-stack": "^7.21.1",
     "@react-navigation/stack": "^7.6.16",
     "@reduxjs/toolkit": "^2.14.0",
     "axios": "^1.13.4",
@@ -34,6 +49,7 @@
     "expo-status-bar": "~3.0.9",
     "expo-symbols": "~1.0.8",
     "expo-system-ui": "~6.0.9",
+    "expo-updates": "~29.0.20",
     "expo-web-browser": "~15.0.10",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -53,11 +69,21 @@
   },
   "devDependencies": {
     "@react-native-community/cli": "latest",
+    "@types/node": "^26.6.11",
     "@types/react": "~19.1.0",
     "@types/react-native-vector-icons": "^6.4.18",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "husky": "^8.0.0",
+    "knip": "^6.51.1",
+    "lint-staged": "^17.6.3",
+    "postcss-js": "^5.1.1",
+    "postcss-styled-syntax": "^0.7.4",
     "react-native-svg-transformer": "^1.5.3",
+    "stylelint": "^15.11.0",
+    "stylelint-config-recommended": "^13.0.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "~5.9.2"
   },
   "private": true

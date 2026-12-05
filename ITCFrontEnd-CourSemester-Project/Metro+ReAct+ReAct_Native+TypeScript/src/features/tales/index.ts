@@ -1,3 +1,7 @@
+import { reducer, actions, name } from '@/features/tales/slices'
+import { selectors } from '@/features/tales/selectors'
+import { talesSaga, useTale, useStoryDetails } from '@/features/tales/sagas'
+
 export type {
   RoutePoint,
   StoryDetails,
@@ -7,10 +11,6 @@ export type {
   TalesState,
   TalesStackParamList,
 } from '@/features/tales/types'
-
-import { reducer, actions, name } from '@/features/tales/slices'
-import { selectors } from '@/features/tales/selectors'
-import { talesSaga, useTale, useStoryDetails } from '@/features/tales/sagas'
 
 export const TalesFeature = {
   reducer: {

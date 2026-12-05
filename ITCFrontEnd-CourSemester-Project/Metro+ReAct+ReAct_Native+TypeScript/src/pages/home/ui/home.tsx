@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type FC } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
@@ -11,7 +11,7 @@ import { BackgroundSun } from '@/views/background/Sun'
 import { BackgroundMoon } from '@/views/background/Moon'
 import { styles } from '@/pages/home/ui/styles'
 
-export default () => {
+export const Home: React.FC = () => {
   const { dataSheet, filteredTales, query, setQuery } = TalesFeature.useTale()
   const navigation = useNavigation<NativeStackNavigationProp<TalesStackParamList>>()
   const dateLogin = new Date().getHours()

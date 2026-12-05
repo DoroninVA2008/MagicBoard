@@ -6,4 +6,4 @@ export const BLE_UUIDS = {
   PROGRESS_CHAR: '0000PPPP-0000-1000-8000-00805F9B34FB',
 } as const
 
-// export type Command = 'START' | 'PAUSE' | 'SEEK'
+export type Command = 'START' | 'PAUSE' | string

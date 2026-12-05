@@ -1,9 +1,7 @@
 import { Platform } from 'react-native'
 import type { Device, Subscription } from 'react-native-ble-plx'
-import { BLE_UUIDS, BoardState } from '@/entities/board/types'
+import { BLE_UUIDS, BoardState, type Command } from '@/entities/board/types'
 import { getManager, parseStatusPayload, decodeBase64, encodeBase64 } from '@/shared/bluetooth/helpers'
-
-export type BoardCommandPayload = 'START' | 'PAUSE' | string
 
 export function BleService() {
   let device: Device | null = null;
@@ -119,7 +117,7 @@ export function BleService() {
     }
   };
 
-  const send = async (cmd: BoardCommandPayload) => {
+  const send = async (cmd: Command) => {
     if (!device || !device.id) {
       console.log('[BLE] send skipped (no device):', cmd.trim());
       return;

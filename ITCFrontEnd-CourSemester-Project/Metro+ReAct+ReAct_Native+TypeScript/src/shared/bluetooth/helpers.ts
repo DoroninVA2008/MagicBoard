@@ -5,7 +5,7 @@ import type { BoardState } from '@/entities/board/types'
 let BleManagerCtor: (new () => BleManagerType) | null = null;
 let managerInstance: BleManagerType | null = null;
 
-if (Platform.OS !== 'web') {// eslint-disable-next-line @typescript-eslint/no-var-requires
+if (Platform.OS !== 'web') { 
   BleManagerCtor = require('react-native-ble-plx').BleManager;
 }
 

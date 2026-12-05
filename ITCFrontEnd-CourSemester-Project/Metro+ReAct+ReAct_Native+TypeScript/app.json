@@ -14,7 +14,7 @@
       ]
     },
     "orientation": "portrait",
-    "icon": "./src/shared/images/icon.png",
+    "icon": "./public/images/icon.png",
     "scheme": "reactnativepractice",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -24,9 +24,9 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./src/shared/images/android-icon-foreground.png",
-        "backgroundImage": "./src/shared/images/android-icon-background.png",
-        "monochromeImage": "./src/shared/images/android-icon-monochrome.png"
+        "foregroundImage": "./public/images/android-icon-foreground.png",
+        "backgroundImage": "./public/images/android-icon-background.png",
+        "monochromeImage": "./public/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -41,7 +41,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./src/shared/images/favicon.png"
+      "favicon": "./public/images/favicon.png"
     },
     "plugins": [
       "expo-router",
@@ -49,7 +49,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./src/shared/images/splash-icon.png",
+          "image": "./public/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
