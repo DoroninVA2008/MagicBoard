@@ -12,8 +12,6 @@
     "src/**/*.{ts,tsx}"
   ],
   "ignore": [
-    "mocks/**",
-    "public/**",
     "src/features/ble/selectors.ts",
     "src/features/ble/types.ts",
     "src/features/tales/selectors.ts",
@@ -23,5 +21,14 @@
     "src/features/tales/types.ts",
     "src/entities/board/ble.ts"
   ],
-  "ignoreDependencies": []
+  "ignoreDependencies": [
+    "@expo/vector-icons",
+    "@hitbit/expo-svg-transformer",
+    "expo-font",
+    "expo-haptics",
+    "expo-image",
+    "expo-status-bar",
+    "expo-symbols",
+    "expo-web-browser"
+  ]
 }

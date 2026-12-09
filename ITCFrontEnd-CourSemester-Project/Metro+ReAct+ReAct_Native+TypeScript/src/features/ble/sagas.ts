@@ -5,14 +5,14 @@ import { eventChannel, EventChannel } from 'redux-saga'
 import { takeLatest, call, put, take, fork, cancelled } from 'redux-saga/effects'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import type { AppDispatch } from '@/app/store'
-import { bleService } from '@/entities/board/ble'
+import { BleEntity } from '@/entities/board'
 import { actions } from '@/features/ble/slices'
 import { selectors } from '@/features/ble/selectors'
 import type { BleCommand, BoardState } from '@/features/ble/types'
 
 function createBlePatchChannel(): EventChannel<Partial<BoardState>> {
   return eventChannel((emit) => {
-    const unsub = bleService.subscribe((patch) => {
+    const unsub = BleEntity.bleService.subscribe((patch) => {
       emit(patch)
     })
     return () => unsub()
@@ -48,7 +48,7 @@ function* watchAppResume(): Generator {
     while (true) {
       const appState: AppStateStatus = yield take(channel)
       if (appState === 'active') {
-        yield call([bleService, bleService.onAppResume])
+        yield call([BleEntity.bleService, BleEntity.bleService.onAppResume])
       }
     }
   } finally {
@@ -59,11 +59,11 @@ function* watchAppResume(): Generator {
 }
 
 function* handleSendCommand(action: PayloadAction<BleCommand>): Generator {
-  yield call([bleService, bleService.send], action.payload)
+  yield call([BleEntity.bleService, BleEntity.bleService.send], action.payload)
 }
 
 function* handleSeek(action: PayloadAction<number>): Generator {
-  yield call([bleService, bleService.seek], action.payload)
+  yield call([BleEntity.bleService, BleEntity.bleService.seek], action.payload)
 }
 
 export function* bleSaga(): Generator {

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 
-export const SLIDER_WIDTH = 300;
+const SLIDER_WIDTH = 300;
 
 export const styles = StyleSheet.create({
   container: { justifyContent: 'center', alignItems: 'center', paddingVertical: 20 },
