@@ -1,7 +1,7 @@
-import axios from 'axios'
+import { create } from 'axios'
 import { API_CONFIG } from '../../../api.config'
 
-const API = axios.create({
+const API = create({
   baseURL: API_CONFIG.BASE_URL,
   timeout: API_CONFIG.TIMEOUT,
 })

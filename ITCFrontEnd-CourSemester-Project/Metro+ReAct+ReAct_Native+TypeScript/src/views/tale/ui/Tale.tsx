@@ -1,9 +1,10 @@
+import React, { type FC } from 'react'
 import { Image, Text, View } from 'react-native'
 import { COLORS } from '@/constant'
 import { styles } from '@/views/tale/ui/styles'
 import type { ITaleListProps } from '@/views/tale/ui'
 
-export const Tale = ({ inDev, imageUrl, name, author }: ITaleListProps) => {
+export const Tale: React.FC<ITaleListProps> = ({ inDev, imageUrl, name, author }) => {
     return (
         <View style={styles.container}>
             <Text

@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { type FC, useState, useEffect, useRef } from 'react'
 import { View, TouchableOpacity, Text } from 'react-native'
 import { MusicSlider } from '@/views/music-slider'
-import type { RoutePoint } from '@/features/tales'
 import type { BleCommand } from '@/features/ble'
 import type { PlayerButtonProps } from '@/widgets/playton'
 import { styles } from '@/widgets/playton/styles'

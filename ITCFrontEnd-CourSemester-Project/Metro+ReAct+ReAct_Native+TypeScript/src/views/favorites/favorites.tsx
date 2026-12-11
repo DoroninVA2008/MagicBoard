@@ -1,5 +1,5 @@
 import React, { type FC, useState } from 'react'
-import { View, TouchableOpacity } from 'react-native'
+import { TouchableOpacity } from 'react-native'
 import FavoritesUnActive from '#/images/favorites.svg'
 import FavoritesActive from '#/images/favorites-active.svg'
 

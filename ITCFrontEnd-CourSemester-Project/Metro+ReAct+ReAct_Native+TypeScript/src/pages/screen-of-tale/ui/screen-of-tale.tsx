@@ -1,16 +1,17 @@
+import React, { type FC } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native' // Shared
-import { COLORS } from '@/constant' // Backgrounds
+import { useNavigation } from '@react-navigation/native'
+import { COLORS } from '@/constant'
 import { BackgroundSun } from '@/views/background/Sun'
-import { BackgroundMoon } from '@/views/background/Moon' // Icons
+import { BackgroundMoon } from '@/views/background/Moon'
 import { FavoritesIcon } from '@/views/favorites'
 import GoBackBlack from '#/images/goBack-black.svg'
 import GoBackWhite from '#/images/goBack-white.svg'
-import type { taleListProps } from '@/pages/screen-of-tale/ui'
+import type { taleListProps } from '@/pages/screen-of-tale/ui/types'
 import { styles } from '@/pages/screen-of-tale/ui/styles'
 
-export const ScreenOfTale = ({ route }: taleListProps) => {
-    const { id, inDev, imageUrl, name, author } = route.params
+export const ScreenOfTale: React.FC<taleListProps> = ({ route }) => {
+    const { id, imageUrl, name, author } = route.params
     const navigation: any = useNavigation()
     const dateLogin = new Date().getHours()
 

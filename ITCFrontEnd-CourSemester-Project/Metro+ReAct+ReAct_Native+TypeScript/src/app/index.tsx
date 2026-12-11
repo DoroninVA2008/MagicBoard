@@ -1,3 +1,4 @@
+import React, { type FC } from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
 import { View, Platform } from 'react-native'
 import { Home } from '@/pages/home/ui'
@@ -14,10 +15,11 @@ if (Platform.OS === 'web' && typeof window !== 'undefined') {
   try {
     const { LogBox } = require('react-native');
     LogBox?.ignoreAllLogs?.(true);
-  } catch {}
+  } 
+    catch {}
 }
 
-const Index = () => {
+const Index: React.FC = () => {
   const Stack = createStackNavigator<RootStackParamList>()
   
   return (

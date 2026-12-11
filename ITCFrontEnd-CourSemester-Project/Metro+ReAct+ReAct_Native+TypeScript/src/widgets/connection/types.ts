@@ -4,6 +4,6 @@ export interface Props {
 }
 
 export type Scanned = { 
-    id: string
-    name: string | null
+  id: string
+  name: string | null
 }

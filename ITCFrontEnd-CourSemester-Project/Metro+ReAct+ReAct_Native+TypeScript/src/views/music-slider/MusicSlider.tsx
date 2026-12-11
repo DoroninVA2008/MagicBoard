@@ -1,7 +1,7 @@
-import React, { useRef, useEffect, useState, useMemo } from 'react'
+import React, { type FC, useRef, useEffect, useState, useMemo, useCallback } from 'react'
 import { View, Animated } from 'react-native'
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio'
-import type { MusicSliderProps } from '@/views/music-slider'
+import type { MusicSliderProps } from '@/views/music-slider/types'
 import { styles } from '@/views/music-slider/styles'
 
 const localAudioSource = require('#/audios/AllMagicTale.m4a')
@@ -23,9 +23,10 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
 
   const progressRef = useRef(initialProgress)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const [, setSliderPageX] = useState(0)
+  const setSliderPageX = useState(0)
 
   const isActiveRef = useRef(isActive)
+  
   useEffect(() => {
     isActiveRef.current = isActive
   }, [isActive])
@@ -75,7 +76,7 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
     }
   }, [status.currentTime, status.duration, hasAudio, onProgressChange, animatedValue])
 
-  const startTimer = () => {
+  const startTimer = useCallback(() => {
     if (intervalRef.current) clearInterval(intervalRef.current)
     if (!isActiveRef.current || hasAudio) return
 
@@ -95,7 +96,7 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
         clearInterval(intervalRef.current)
       }
     }, 100)
-  }
+  }, [hasAudio, actualDuration, animatedValue, onProgressChange])
 
   useEffect(() => {
     if (isActive && !hasAudio) {
@@ -106,9 +107,9 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-  }, [isActive, actualDuration, hasAudio])
+  }, [isActive, actualDuration, hasAudio, startTimer])
 
-    const RANGE = new Array(0, 1)
+  const RANGE = [0, 1]
 
   const thumbPosition = animatedValue.interpolate({
     inputRange: RANGE,

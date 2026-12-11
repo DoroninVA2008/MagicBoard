@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { type FC, useState } from 'react'
 import { View, Text, Image, TouchableOpacity } from 'react-native'
 import BatteryIcon from '#/images/battery.svg'
 import BluetoothIcon from '#/images/bluetooth.svg'
@@ -14,7 +14,7 @@ import { ConnectionModal } from '@/widgets/connection'
 import type { TaleListProps } from '@/pages/management/ui'
 import { styles } from '@/pages/management/ui/styles'
 
-export const Management = ({ route }: TaleListProps) => {
+export const Management: React.FC<TaleListProps> = ({ route }) => {
   const dateLogin = new Date().getHours()
   const isDay = dateLogin < 19 && dateLogin > 7
 

@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react'
+import React, { type FC, useRef, useState } from 'react'
 import { View, TextInput, Image, TouchableWithoutFeedback } from 'react-native'
 import { COLORS } from '@/constant'
 import Search from '#/images/lupa.png'
-import type { SearPutProps } from '@/views/searput'
+import type { SearPutProps } from '@/views/searput/types'
 import { styles } from '@/views/searput/styles'
 
 export const SearPut: React.FC<SearPutProps> = ({

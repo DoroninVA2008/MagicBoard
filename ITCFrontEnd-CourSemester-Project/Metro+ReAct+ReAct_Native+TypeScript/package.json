@@ -14,7 +14,7 @@
     "lint:all": "npm run lint && npm run lint:styles && npm run knip",
     "knip": "knip",
     "prepare": "cd ../.. && husky install ITCFrontEnd-CourSemester-Project/Metro+ReAct+ReAct_Native+TypeScript/.husky",
-    "check": "npm run lint && npm run knip"
+    "check": "npm run lint:all && npm run knip"
   },
   "lint-staged": {
     "src/**/*.{ts,tsx}": [

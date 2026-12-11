@@ -1,4 +1,4 @@
-import createSagaMiddleware from 'redux-saga'
+import { createSagaMiddleware } from 'redux-saga'
 import { configureStore } from '@reduxjs/toolkit'
 import { rootReducer } from '@/app/store/slices'
 import { rootSaga } from '@/app/store/sagas'
