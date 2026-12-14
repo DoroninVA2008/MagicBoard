@@ -1,6 +1,7 @@
-import React, { type FC, useState } from 'react'
-import { View, Text, TouchableOpacity, FlatList, Modal, Alert } from 'react-native'
-import { getManager, BleEntity } from '@/entities/board'
+import React, { useState } from 'react'
+import { View, Text, TouchableOpacity, FlatList, Modal, Alert, Platform } from 'react-native'
+import { bleService } from '@/entities/board/ble'
+import { getManager } from '@/shared/bluetooth/helpers'
 import { requestBlePermissions } from '@/shared/bluetooth/permissions'
 import type { Scanned, Props } from '@/widgets/connection/types'
 import { styles } from '@/shared/bluetooth/styles'
@@ -9,7 +10,28 @@ export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
   const [devices, setDevices] = useState<Scanned[]>([]);
   const [scanning, setScanning] = useState(false);
 
+  const connectUsbWeb = async () => {
+    try {
+      await bleService.connectUsb();
+      onClose();
+    } catch (err: any) {
+      if (err?.name !== 'NotFoundError') {
+        const msg = err?.message ?? 'Не удалось открыть COM-порт';
+        if (Platform.OS === 'web') {
+          window.alert(`Ошибка USB: ${msg}`);
+        } else {
+          Alert.alert('Ошибка USB', msg);
+        }
+      }
+    }
+  };
+
   const scan = async () => {
+    if (Platform.OS === 'web') {
+      await connectUsbWeb();
+      return;
+    }
+
     const ok = await requestBlePermissions();
     if (!ok) {
       Alert.alert('Нет разрешений', 'Разрешите Bluetooth для поиска доски');
@@ -51,8 +73,12 @@ export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
   };
 
   const connect = async (id: string) => {
+    if (Platform.OS === 'web') {
+      await connectUsbWeb();
+      return;
+    }
     getManager().stopDeviceScan();
-    await BleEntity.bleService.connectById(id);
+    await bleService.connectById(id);
     onClose();
   };
 
@@ -60,7 +86,13 @@ export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
     <Modal visible={visible} onRequestClose={onClose} animationType="slide">
       <View style={styles.container}>
         <Text style={styles.title}>
-          {scanning ? 'Поиск доски…' : devices.length ? 'Найденные доски:' : 'Доски не найдены'}
+          {Platform.OS === 'web'
+            ? 'Подключение доски по USB'
+            : scanning
+              ? 'Поиск доски…'
+              : devices.length
+                ? 'Найденные доски:'
+                : 'Доски не найдены'}
         </Text>
         <FlatList
           data={devices}
@@ -73,7 +105,13 @@ export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
           )}
         />
         <TouchableOpacity style={styles.button} onPress={scan}>
-          <Text style={styles.buttonText}>{scanning ? 'Сканирование…' : 'Искать снова'}</Text>
+          <Text style={styles.buttonText}>
+            {Platform.OS === 'web'
+              ? 'Выбрать USB-порт Arduino'
+              : scanning
+                ? 'Сканирование…'
+                : 'Искать снова'}
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.close} onPress={onClose}>
           <Text style={styles.closeText}>Закрыть</Text>

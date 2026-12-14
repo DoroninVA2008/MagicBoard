@@ -7,7 +7,7 @@ import { styles } from '@/widgets/playton/styles'
 import Inactiveplayer from '#/images/in_active-player.svg'
 import Activeplayer from '#/images/active-player.svg'
 
-export const PlayerButton: React.FC<PlayerButtonProps> = ({
+export const PlayerButton: FC<PlayerButtonProps> = ({
   taleId = 0,
   audioUrl,
   routePoints = [],
@@ -34,10 +34,13 @@ export const PlayerButton: React.FC<PlayerButtonProps> = ({
     if (!localPlaying || !routePoints.length) return
 
     routePoints.forEach((point) => {
-      if (currentTime >= point.t && !sentTimestampsRef.current.has(point.t)) {
+      // На бэке point.t приходит в секундах (0, 5, 10...), а currentTime — в миллисекундах
+      const pointTimeMs = point.t * 1000
+
+      if (currentTime >= pointTimeMs && !sentTimestampsRef.current.has(point.t)) {
         sentTimestampsRef.current.add(point.t)
-        const payload = `X:${point.x},Y:${point.y}\n` as BleCommand
-        console.log(`[BLE Route] ${point.event} -> ${payload.trim()}`)
+        const payload = `${point.x},${point.y}\n` as BleCommand
+        console.log(`[Route -> Arduino] t=${point.t}s (${point.event}) -> ${payload.trim()}`)
         onCommand?.(payload)
       }
     })
@@ -55,11 +58,11 @@ export const PlayerButton: React.FC<PlayerButtonProps> = ({
     // Если перемотали назад — разрешаем повторную отправку точек после нового времени
     if (ms < currentTime) {
       sentTimestampsRef.current.forEach((t) => {
-        if (t > ms) sentTimestampsRef.current.delete(t)
+        if (t * 1000 > ms) sentTimestampsRef.current.delete(t)
       })
     }
 
-    // Отправляем SEEK по BLE только при ручной перемотке, а не на каждый тик таймера
+    // Отправляем SEEK по BLE/USB только при ручной перемотке, а не на каждый тик таймера
     if (isManualSeek) {
       onSeek?.(ms)
     }

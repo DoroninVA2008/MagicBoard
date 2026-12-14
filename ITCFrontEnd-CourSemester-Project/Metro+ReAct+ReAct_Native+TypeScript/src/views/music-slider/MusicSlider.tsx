@@ -118,12 +118,7 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
 
   return (
     <View style={styles.container}>
-      <View
-        style={styles.sliderTrack}
-        onLayout={(event) => {
-          setSliderPageX(event.nativeEvent.layout.x)
-        }}
-      >
+      <View style={styles.sliderTrack}>
         <View style={styles.trackBg} />
         <Animated.View
           style={[

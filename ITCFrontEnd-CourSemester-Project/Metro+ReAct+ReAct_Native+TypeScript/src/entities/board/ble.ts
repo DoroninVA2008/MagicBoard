@@ -1,7 +1,8 @@
 import { Platform } from 'react-native'
 import type { Device, Subscription } from 'react-native-ble-plx'
-import { BLE_UUIDS, BoardState, type Command } from '@/entities/board/types'
+import { BLE_UUIDS, type BoardState, type Command } from '@/entities/board/types'
 import { getManager, parseStatusPayload, decodeBase64, encodeBase64 } from '@/shared/bluetooth/helpers'
+import { usbSerial } from '@/shared/bluetooth/usb'
 
 export function BleService() {
   let device: Device | null = null;
@@ -103,7 +104,28 @@ export function BleService() {
     };
   };
 
+  // Подключение по USB (для ноутбука / браузера)
+  const connectUsb = async () => {
+    emit({ status: 'connecting' });
+    try {
+      const boardName = await usbSerial.requestAndConnect(115200, (line) => {
+        console.log('[USB RX <- Arduino]:', line);
+        const parsed = parseStatusPayload(line);
+        if (parsed) emit(parsed);
+      });
+      emit({ status: 'connected', deviceName: boardName });
+    } catch (e) {
+      console.warn('connectUsb failed', e);
+      emit({ status: 'error' });
+      throw e;
+    }
+  };
+
   const connectById = async (id: string) => {
+    if (Platform.OS === 'web') {
+      await connectUsb();
+      return;
+    }
     deviceId = id;
     emit({ status: 'connecting' });
     try {
@@ -118,6 +140,11 @@ export function BleService() {
   };
 
   const send = async (cmd: Command) => {
+    if (Platform.OS === 'web') {
+      await usbSerial.send(cmd);
+      return;
+    }
+
     if (!device || !device.id) {
       console.log('[BLE] send skipped (no device):', cmd.trim());
       return;
@@ -134,6 +161,11 @@ export function BleService() {
   };
 
   const seek = async (ms: number) => {
+    if (Platform.OS === 'web') {
+      await usbSerial.send(`SEEK:${ms}`);
+      return;
+    }
+
     if (!device || !device.id) {
       console.log('[BLE] seek skipped (no device):', ms);
       return;
@@ -150,6 +182,12 @@ export function BleService() {
   };
 
   const disconnect = async () => {
+    if (Platform.OS === 'web') {
+      await usbSerial.disconnect();
+      emit({ status: 'idle' });
+      return;
+    }
+
     if (reconnectTimer) {
       clearTimeout(reconnectTimer);
       reconnectTimer = null;
@@ -169,6 +207,7 @@ export function BleService() {
   };
 
   const onAppResume = () => {
+    if (Platform.OS === 'web') return;
     if (!device || !deviceId) return;
     device
       .isConnected()
@@ -180,6 +219,7 @@ export function BleService() {
 
   return {
     subscribe,
+    connectUsb,
     connectById,
     send,
     seek,
