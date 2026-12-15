@@ -1,4 +1,4 @@
-import React, { type FC, useRef, useEffect, useState, useMemo, useCallback } from 'react'
+import React, { type FC, useRef, useEffect, useMemo, useCallback } from 'react'
 import { View, Animated } from 'react-native'
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio'
 import type { MusicSliderProps } from '@/views/music-slider/types'
@@ -23,7 +23,6 @@ export const MusicSlider: React.FC<MusicSliderProps> = ({
 
   const progressRef = useRef(initialProgress)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const setSliderPageX = useState(0)
 
   const isActiveRef = useRef(isActive)
   

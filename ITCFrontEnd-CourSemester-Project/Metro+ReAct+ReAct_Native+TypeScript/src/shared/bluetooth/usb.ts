@@ -1,11 +1,5 @@
 import { Platform } from 'react-native'
 
-export interface UsbPortInfo {
-  id: string
-  name: string
-  port: any
-}
-
 class UsbSerialDriver {
   private port: any = null
   private writer: WritableStreamDefaultWriter<Uint8Array> | null = null

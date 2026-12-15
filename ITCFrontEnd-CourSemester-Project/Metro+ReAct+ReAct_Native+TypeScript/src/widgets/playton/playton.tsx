@@ -34,13 +34,13 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
     if (!localPlaying || !routePoints.length) return
 
     routePoints.forEach((point) => {
-      // На бэке point.t приходит в секундах (0, 5, 10...), а currentTime — в миллисекундах
-      const pointTimeMs = point.t * 1000
+      // Если t < 1000 (и не 0), значит сервер прислал секунды — переводим в мс, иначе берём как есть (в мс из db.json)
+      const pointTimeMs = point.t > 0 && point.t < 1000 ? point.t * 1000 : point.t
 
       if (currentTime >= pointTimeMs && !sentTimestampsRef.current.has(point.t)) {
         sentTimestampsRef.current.add(point.t)
         const payload = `${point.x},${point.y}\n` as BleCommand
-        console.log(`[Route -> Arduino] t=${point.t}s (${point.event}) -> ${payload.trim()}`)
+        console.log(`[Route -> Arduino] t=${pointTimeMs / 1000}s (${point.event}) -> ${payload.trim()}`)
         onCommand?.(payload)
       }
     })
@@ -58,7 +58,8 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
     // Если перемотали назад — разрешаем повторную отправку точек после нового времени
     if (ms < currentTime) {
       sentTimestampsRef.current.forEach((t) => {
-        if (t * 1000 > ms) sentTimestampsRef.current.delete(t)
+        const tMs = t > 0 && t < 1000 ? t * 1000 : t
+        if (tMs > ms) sentTimestampsRef.current.delete(t)
       })
     }
 
