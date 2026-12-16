@@ -1,9 +1,9 @@
-import React, { type FC, useState } from 'react'
+import { type FC, useState } from 'react'
 import { TouchableOpacity } from 'react-native'
 import FavoritesUnActive from '#/images/favorites.svg'
 import FavoritesActive from '#/images/favorites-active.svg'
 
-export const FavoritesIcon: React.FC = () => {
+export const FavoritesIcon: FC = () => {
     const [isFavorite, setFavorite] = useState(false)
 
     return (

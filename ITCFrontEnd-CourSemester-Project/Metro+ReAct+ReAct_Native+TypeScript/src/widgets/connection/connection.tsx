@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { type FC, useState } from 'react'
 import { View, Text, TouchableOpacity, FlatList, Modal, Alert, Platform } from 'react-native'
 import { bleService } from '@/entities/board/ble'
 import { getManager } from '@/shared/bluetooth/helpers'
@@ -6,7 +6,7 @@ import { requestBlePermissions } from '@/shared/bluetooth/permissions'
 import type { Scanned, Props } from '@/widgets/connection/types'
 import { styles } from '@/shared/bluetooth/styles'
 
-export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
+export const ConnectionModal: FC<Props> = ({ visible, onClose }) => {
   const [devices, setDevices] = useState<Scanned[]>([]);
   const [scanning, setScanning] = useState(false);
 

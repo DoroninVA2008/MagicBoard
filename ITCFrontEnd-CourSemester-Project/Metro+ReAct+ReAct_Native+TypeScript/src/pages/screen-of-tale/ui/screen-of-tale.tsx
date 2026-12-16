@@ -1,4 +1,4 @@
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { COLORS } from '@/constant'
@@ -10,7 +10,7 @@ import GoBackWhite from '#/images/goBack-white.svg'
 import type { taleListProps } from '@/pages/screen-of-tale/ui/types'
 import { styles } from '@/pages/screen-of-tale/ui/styles'
 
-export const ScreenOfTale: React.FC<taleListProps> = ({ route }) => {
+export const ScreenOfTale: FC<taleListProps> = ({ route }) => {
     const { id, imageUrl, name, author } = route.params
     const navigation: any = useNavigation()
     const dateLogin = new Date().getHours()

@@ -1,4 +1,4 @@
-import React, { type FC, useRef, useEffect, useMemo, useCallback } from 'react'
+import { type FC, useRef, useEffect, useMemo, useCallback } from 'react'
 import { View, Animated } from 'react-native'
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio'
 import type { MusicSliderProps } from '@/views/music-slider/types'
@@ -8,7 +8,7 @@ const localAudioSource = require('#/audios/AllMagicTale.m4a')
 const SLIDER_WIDTH = 300
 const THUMB_SIZE = 20
 
-export const MusicSlider: React.FC<MusicSliderProps> = ({
+export const MusicSlider: FC<MusicSliderProps> = ({
   taleId = 0,
   audioUrl,
   isActive,

@@ -18,8 +18,7 @@
     "src/features/tales/slices.ts",
     "src/features/ble/index.ts",
     "src/features/tales/index.ts",
-    "src/features/tales/types.ts",
-    "src/entities/board/ble.ts"
+    "src/features/tales/types.ts"
   ],
   "ignoreDependencies": [
     "@expo/vector-icons",

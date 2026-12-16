@@ -108,7 +108,6 @@ export const useTale = () => {
     error,
   }
 }
-
 // Изолированный хук для экрана Management: грузит сказку по id и готовит данные для плеера
 export const useStoryDetails = (params?: Partial<Tale>) => {
   const {

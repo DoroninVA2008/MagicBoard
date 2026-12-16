@@ -103,7 +103,6 @@ export function BleService() {
       listeners.delete(cb);
     };
   };
-
   // Подключение по USB (для ноутбука / браузера)
   const connectUsb = async () => {
     emit({ status: 'connecting' });

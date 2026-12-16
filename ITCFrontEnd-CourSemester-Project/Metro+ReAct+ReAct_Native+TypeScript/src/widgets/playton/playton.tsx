@@ -1,4 +1,4 @@
-import React, { type FC, useState, useEffect, useRef } from 'react'
+import { type FC, useState, useEffect, useRef } from 'react'
 import { View, TouchableOpacity, Text } from 'react-native'
 import { MusicSlider } from '@/views/music-slider'
 import type { BleCommand } from '@/features/ble'

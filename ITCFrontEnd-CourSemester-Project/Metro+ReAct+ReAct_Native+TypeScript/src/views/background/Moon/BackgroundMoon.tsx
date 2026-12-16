@@ -1,8 +1,8 @@
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 import Star from '#/images/star.svg'
 import Moon from '#/images/moon.svg'
 
-export const BackgroundMoon: React.FC = () => {
+export const BackgroundMoon: FC = () => {
     return (
         <>
             <Moon
