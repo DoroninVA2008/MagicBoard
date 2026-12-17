@@ -1,0 +1,17 @@
+{
+  "name": "magicboard-usb-bridge",
+  "version": "1.0.0",
+  "description": "Windows USB Serial Bridge & Arduino Emulator for MagicBoard (BlueStacks -> COM5)",
+  "main": "bridge.js",
+  "scripts": {
+    "start": "node bridge.js",
+    "emulator": "node bridge.js --mock"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0",
+    "ws": "^8.18.0"
+  },
+  "allowScripts": {
+    "@serialport/bindings-cpp@12.0.1": true
+  }
+}

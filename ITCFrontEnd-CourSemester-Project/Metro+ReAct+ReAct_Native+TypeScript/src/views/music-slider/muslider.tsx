@@ -8,6 +8,12 @@ const localAudioSource = require('#/audios/AllMagicTale.m4a')
 const SLIDER_WIDTH = 300
 const THUMB_SIZE = 20
 
+const LOCAL_AUDIOS: Record<number, number | null> = {
+  1: localAudioSource,
+  2: null,
+  3: null,
+}
+
 export const MusicSlider: FC<MusicSliderProps> = ({
   taleId = 0,
   audioUrl,
@@ -30,13 +36,13 @@ export const MusicSlider: FC<MusicSliderProps> = ({
     isActiveRef.current = isActive
   }, [isActive])
 
-  // Выбираем источник: сетевой audio_url с бэка или локальный трек с телефона
   const resolvedSource = useMemo(() => {
     if (audioUrl && /^https?:\/\/.+/.test(audioUrl.trim())) {
       return { uri: audioUrl.trim() }
     }
-    return localAudioSource
-  }, [audioUrl])
+    return LOCAL_AUDIOS[taleId] ?? null
+  }, [audioUrl, taleId])
+
 
   const player = useAudioPlayer(resolvedSource)
   const status = useAudioPlayerStatus(player)

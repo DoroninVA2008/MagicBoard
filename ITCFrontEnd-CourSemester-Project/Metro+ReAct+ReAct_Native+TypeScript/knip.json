@@ -18,7 +18,8 @@
     "src/features/tales/slices.ts",
     "src/features/ble/index.ts",
     "src/features/tales/index.ts",
-    "src/features/tales/types.ts"
+    "src/features/tales/types.ts",
+    "usb-bridge/**"
   ],
   "ignoreDependencies": [
     "@expo/vector-icons",

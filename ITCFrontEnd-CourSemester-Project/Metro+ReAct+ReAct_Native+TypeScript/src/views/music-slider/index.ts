@@ -1,1 +1,1 @@
-export { MusicSlider } from '@/views/music-slider/MusicSlider'
+export { MusicSlider } from '@/views/music-slider/muslider'

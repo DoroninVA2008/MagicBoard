@@ -1,13 +1,13 @@
 import { createSelector } from '@reduxjs/toolkit'
 import { name } from '@/features/ble/slices'
-import type { BleFeatureState, BleStatus } from '@/features/ble/types'
+import type { BleFeatureState } from '@/features/ble/types'
 
-const STATUS_LABELS: Record<BleStatus, string> = {
+const STATUS_LABELS: Record<string, string> = {
   connected: 'Подключено',
   connecting: 'Соединение…',
   scanning: 'Поиск…',
   disconnected: 'Отключено',
-  error: 'Ошибка',
+  error: 'Ошибка связи',
   idle: 'Не подключено',
 }
 
@@ -23,7 +23,7 @@ export const selectStatusLabel = createSelector(
 
 export const selectIsConnected = createSelector(
   [selectBleStatus],
-  (status) => status === 'connected' || status === 'connecting',
+  (status) => status === 'connected',
 )
 
 export const selectors = {

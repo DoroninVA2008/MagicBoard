@@ -1,122 +1,112 @@
-import { type FC, useState } from 'react'
-import { View, Text, TouchableOpacity, FlatList, Modal, Alert, Platform } from 'react-native'
-import { bleService } from '@/entities/board/ble'
-import { getManager } from '@/shared/bluetooth/helpers'
-import { requestBlePermissions } from '@/shared/bluetooth/permissions'
-import type { Scanned, Props } from '@/widgets/connection/types'
+import React, { useState } from 'react'
+import { View, Text, TouchableOpacity, Modal, TextInput, Platform } from 'react-native'
+import { BleFeature } from '@/features/ble'
+import { boardTransport } from '@/shared/bluetooth/trans'
+import type { TransportMode } from '@/entities/board/types'
+import type { Props } from '@/widgets/connection/types'
 import { styles } from '@/shared/bluetooth/styles'
 
-export const ConnectionModal: FC<Props> = ({ visible, onClose }) => {
-  const [devices, setDevices] = useState<Scanned[]>([]);
-  const [scanning, setScanning] = useState(false);
+export const ConnectionModal: React.FC<Props> = ({ visible, onClose }) => {
+  const { transportMode, status, errorMessage, connect, disconnect } = BleFeature.useBle()
+  const [selectedMode, setSelectedMode] = useState<TransportMode>(transportMode)
+  const [bridgeUrl, setBridgeUrl] = useState<string>(boardTransport.getDefaultBridgeUrl())
 
-  const connectUsbWeb = async () => {
-    try {
-      await bleService.connectUsb();
-      onClose();
-    } catch (err: any) {
-      if (err?.name !== 'NotFoundError') {
-        const msg = err?.message ?? 'Не удалось открыть COM-порт';
-        if (Platform.OS === 'web') {
-          window.alert(`Ошибка USB: ${msg}`);
-        } else {
-          Alert.alert('Ошибка USB', msg);
-        }
-      }
+  const handleConnect = () => {
+    connect(selectedMode, bridgeUrl)
+    if (selectedMode === 'emulator') {
+      onClose()
     }
-  };
-
-  const scan = async () => {
-    if (Platform.OS === 'web') {
-      await connectUsbWeb();
-      return;
-    }
-
-    const ok = await requestBlePermissions();
-    if (!ok) {
-      Alert.alert('Нет разрешений', 'Разрешите Bluetooth для поиска доски');
-      return;
-    }
-    let manager;
-    try {
-      manager = getManager();
-    } catch {
-      Alert.alert('Web', 'Bluetooth недоступен в браузере');
-      return;
-    }
-    const adapterState = await manager.state();
-    if (adapterState !== 'PoweredOn') {
-      Alert.alert('Bluetooth выключен', 'Включите Bluetooth и попробуйте снова');
-      return;
-    }
-
-    setDevices([]);
-    setScanning(true);
-    manager.startDeviceScan(null, null, (err, dev) => {
-      if (err) {
-        setScanning(false);
-        Alert.alert('Ошибка сканирования', err.message);
-        return;
-      }
-      const name = dev?.name ?? dev?.localName ?? '';
-      if (name.startsWith('MagicBoard') && dev) {
-        setDevices((prev) =>
-          prev.some((d) => d.id === dev.id) ? prev : [...prev, { id: dev.id, name: dev.name }],
-        );
-      }
-    });
-
-    setTimeout(() => {
-      manager.stopDeviceScan();
-      setScanning(false);
-    }, 10000);
-  };
-
-  const connect = async (id: string) => {
-    if (Platform.OS === 'web') {
-      await connectUsbWeb();
-      return;
-    }
-    getManager().stopDeviceScan();
-    await bleService.connectById(id);
-    onClose();
-  };
+  }
 
   return (
     <Modal visible={visible} onRequestClose={onClose} animationType="slide">
       <View style={styles.container}>
-        <Text style={styles.title}>
-          {Platform.OS === 'web'
-            ? 'Подключение доски по USB'
-            : scanning
-              ? 'Поиск доски…'
-              : devices.length
-                ? 'Найденные доски:'
-                : 'Доски не найдены'}
-        </Text>
-        <FlatList
-          data={devices}
-          keyExtractor={(d) => d.id}
-          renderItem={({ item }) => (
-            <TouchableOpacity style={styles.item} onPress={() => connect(item.id)}>
-              <Text style={styles.itemText}>{item.name ?? 'Без имени'}</Text>
-              <Text style={styles.itemSub}>{item.id}</Text>
-            </TouchableOpacity>
-          )}
-        />
-        <TouchableOpacity style={styles.button} onPress={scan}>
+        <Text style={styles.title}>Подключение к MagicBoard</Text>
+
+        {/* Выбор режима транспорта */}
+        <TouchableOpacity
+          style={[
+            styles.item,
+            selectedMode === 'emulator' && { borderColor: '#2ecc71', borderWidth: 2 },
+          ]}
+          onPress={() => setSelectedMode('emulator')}
+        >
+          <Text style={styles.itemText}>1. Режим эмуляции Arduino (без доски)</Text>
+          <Text style={styles.itemSub}>Проверка протокола и границ 330×300 мм</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.item,
+            selectedMode === 'bridge' && { borderColor: '#2ecc71', borderWidth: 2 },
+          ]}
+          onPress={() => setSelectedMode('bridge')}
+        >
+          <Text style={styles.itemText}>2. Windows USB Bridge (BlueStacks → COM5)</Text>
+          <Text style={styles.itemSub}>Через bridge.js на ПК (115200 baud)</Text>
+        </TouchableOpacity>
+
+        {Platform.OS === 'web' && (
+          <TouchableOpacity
+            style={[
+              styles.item,
+              selectedMode === 'web-serial' && { borderColor: '#2ecc71', borderWidth: 2 },
+            ]}
+            onPress={() => setSelectedMode('web-serial')}
+          >
+            <Text style={styles.itemText}>3. Прямой USB-порт (Web Serial)</Text>
+            <Text style={styles.itemSub}>Только при запуске в Chrome / Edge на ПК</Text>
+          </TouchableOpacity>
+        )}
+
+        {selectedMode === 'bridge' && (
+          <View style={{ marginVertical: 10 }}>
+            <Text style={{ color: '#fff', fontSize: 12, marginBottom: 4 }}>
+              Адрес USB Bridge (для BlueStacks: ws://10.0.2.2:8765):
+            </Text>
+            <TextInput
+              value={bridgeUrl}
+              onChangeText={setBridgeUrl}
+              style={{
+                backgroundColor: '#fff',
+                borderRadius: 8,
+                paddingHorizontal: 12,
+                paddingVertical: 8,
+                color: '#000',
+              }}
+              placeholder="ws://10.0.2.2:8765"
+            />
+          </View>
+        )}
+
+        {errorMessage && (
+          <Text style={{ color: '#ff6b6b', fontSize: 13, marginVertical: 8 }}>
+            Ошибка: {errorMessage}
+          </Text>
+        )}
+
+        <TouchableOpacity style={styles.button} onPress={handleConnect}>
           <Text style={styles.buttonText}>
-            {Platform.OS === 'web'
-              ? 'Выбрать USB-порт Arduino'
-              : scanning
-                ? 'Сканирование…'
-                : 'Искать снова'}
+            {status === 'connecting' ? 'Подключение…' : 'Подключить'}
           </Text>
         </TouchableOpacity>
+
+        {status === 'connected' && (
+          <TouchableOpacity
+            style={[styles.button, { backgroundColor: '#e74c3c', marginTop: 8 }]}
+            onPress={() => {
+              disconnect()
+              onClose()
+            }}
+          >
+            <Text style={styles.buttonText}>Отключиться</Text>
+          </TouchableOpacity>
+        )}
+
         <TouchableOpacity style={styles.close} onPress={onClose}>
           <Text style={styles.closeText}>Закрыть</Text>
         </TouchableOpacity>
       </View>
     </Modal>
-  );
-};
+  )
+}

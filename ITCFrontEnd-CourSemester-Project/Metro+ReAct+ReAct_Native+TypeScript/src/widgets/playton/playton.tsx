@@ -1,8 +1,7 @@
-import { type FC, useState, useEffect, useRef } from 'react'
+import React, { type FC, useState, useEffect, useRef } from 'react'
 import { View, TouchableOpacity, Text } from 'react-native'
 import { MusicSlider } from '@/views/music-slider'
-import type { BleCommand } from '@/features/ble'
-import type { PlayerButtonProps } from '@/widgets/playton'
+import type { PlayerButtonProps } from '@/widgets/playton/types'
 import { styles } from '@/widgets/playton/styles'
 import Inactiveplayer from '#/images/in_active-player.svg'
 import Activeplayer from '#/images/active-player.svg'
@@ -12,7 +11,7 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
   audioUrl,
   routePoints = [],
   onCommand,
-  onSeek,
+  onCoordinates,
   isPlaying = false,
 }) => {
   const [localPlaying, setLocalPlaying] = useState<boolean>(isPlaying)
@@ -20,6 +19,7 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
   const [totalDuration, setTotalDuration] = useState<number>(1000)
 
   const sentTimestampsRef = useRef<Set<number>>(new Set())
+  const isFinishedRef = useRef<boolean>(false)
 
   useEffect(() => {
     setLocalPlaying(isPlaying)
@@ -27,6 +27,7 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
 
   useEffect(() => {
     sentTimestampsRef.current.clear()
+    isFinishedRef.current = false
     setCurrentTime(0)
   }, [taleId])
 
@@ -34,41 +35,45 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
     if (!localPlaying || !routePoints.length) return
 
     routePoints.forEach((point) => {
-      // Если t < 1000 (и не 0), значит сервер прислал секунды — переводим в мс, иначе берём как есть (в мс из db.json)
       const pointTimeMs = point.t > 0 && point.t < 1000 ? point.t * 1000 : point.t
 
       if (currentTime >= pointTimeMs && !sentTimestampsRef.current.has(point.t)) {
         sentTimestampsRef.current.add(point.t)
-        const payload = `${point.x},${point.y}\n` as BleCommand
-        console.log(`[Route -> Arduino] t=${pointTimeMs / 1000}s (${point.event}) -> ${payload.trim()}`)
-        onCommand?.(payload)
+        console.log(`[Route -> Board] t=${pointTimeMs / 1000}s (${point.event ?? ''}) -> MOVE,${point.x},${point.y}`)
+        onCoordinates?.(point.x, point.y)
       }
     })
-  }, [currentTime, localPlaying, routePoints, onCommand])
+  }, [currentTime, localPlaying, routePoints, onCoordinates])
 
   const handlePress = () => {
     const next = !localPlaying
     setLocalPlaying(next)
-    onCommand?.(next ? 'START' : 'PAUSE')
+    if (next) {
+      isFinishedRef.current = false
+      onCommand?.('START')
+    } else {
+      onCommand?.('PAUSE')
+    }
   }
 
   const handleProgress = (ms: number) => {
-    const isManualSeek = Math.abs(ms - currentTime) > 1500
-
     // Если перемотали назад — разрешаем повторную отправку точек после нового времени
     if (ms < currentTime) {
+      isFinishedRef.current = false
       sentTimestampsRef.current.forEach((t) => {
         const tMs = t > 0 && t < 1000 ? t * 1000 : t
         if (tMs > ms) sentTimestampsRef.current.delete(t)
       })
     }
 
-    // Отправляем SEEK по BLE/USB только при ручной перемотке, а не на каждый тик таймера
-    if (isManualSeek) {
-      onSeek?.(ms)
-    }
-
     setCurrentTime(ms)
+
+    // По завершении аудио отправляем STOP один раз
+    if (totalDuration > 1000 && ms >= totalDuration - 150 && localPlaying && !isFinishedRef.current) {
+      isFinishedRef.current = true
+      setLocalPlaying(false)
+      onCommand?.('STOP')
+    }
   }
 
   const formatTime = (sec: number) => {
