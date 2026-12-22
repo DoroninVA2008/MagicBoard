@@ -21,7 +21,7 @@ export const getTalesList = async () => {
 }
 
 export const getStoryRoute = async (id: number) => {
-  const key = (id === 1 ? 'red-hood' : `stories/${id}`) as keyof typeof mockDb
+  const key = (id === 1 ? 'red-hood' : `stories/${id}`) as keyof typeof mockDB
   if (API_CONFIG.USE_MOCKS) {
     return mockDB[key] ?? null
   }
@@ -32,4 +32,8 @@ export const getStoryRoute = async (id: number) => {
     console.warn(`Сервер недоступен, берём локальный маршрут #${id}:`, error)
     return mockDB[key] ?? null
   }
+}
+
+export default function IgnoreRoute() {
+  return null
 }

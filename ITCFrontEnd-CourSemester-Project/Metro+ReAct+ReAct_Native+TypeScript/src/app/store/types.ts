@@ -22,3 +22,7 @@ export type RootStackParamList = {
     author: string
   }
 }
+
+export default function IgnoreRoute() {
+  return null
+}

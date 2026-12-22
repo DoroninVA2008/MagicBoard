@@ -1,17 +1,7 @@
 import { Platform } from 'react-native'
 import type { BoardState, Command, TransportMode } from '@/entities/board/types'
+import type { IBoardTransport } from '@/features/ble/types'
 import { usbSerial } from '@/shared/bluetooth/usb'
-
-export interface IBoardTransport {
-  connect(mode?: TransportMode, bridgeUrl?: string): Promise<void>
-  disconnect(): Promise<void>
-  sendCommand(cmd: Command): Promise<boolean>
-  sendCoordinates(x: number, y: number): Promise<boolean>
-  getStatus(): Promise<void>
-  setMode(mode: TransportMode): void
-  getMode(): TransportMode
-  subscribe(cb: (patch: Partial<BoardState>) => void): () => void
-}
 
 class BoardTransportService implements IBoardTransport {
   private mode: TransportMode = 'emulator'

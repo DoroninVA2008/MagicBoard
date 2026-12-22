@@ -8,3 +8,7 @@ export const slices = {
 } as const
 
 export const rootReducer = combineReducers(slices)
+
+export default function IgnoreRoute() {
+  return null
+}

@@ -32,7 +32,6 @@ export const MusicSlider: FC<MusicSliderProps> = ({
 }) => {
   const animatedValue = useRef(new Animated.Value(initialProgress)).current
   const isDragging = useRef(false)
-  const isSeeking = useRef(false)
 
   const progressRef = useRef(initialProgress)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)

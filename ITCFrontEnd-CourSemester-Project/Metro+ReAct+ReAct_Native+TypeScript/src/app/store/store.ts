@@ -15,3 +15,7 @@ export const store = configureStore({
 })
 
 sagaMiddleware.run(rootSaga)
+
+export default function IgnoreRoute() {
+  return null
+}

@@ -15,3 +15,7 @@ export const {
   selectTalesLoading,
   selectTalesError,
 } = TalesFeature.selectors
+
+export default function IgnoreRoute() {
+  return null
+}

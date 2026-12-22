@@ -8,3 +8,7 @@ export function* rootSaga() {
     fork(TalesFeature.rootSaga),
   ])
 }
+
+export default function IgnoreRoute() {
+  return null
+}
