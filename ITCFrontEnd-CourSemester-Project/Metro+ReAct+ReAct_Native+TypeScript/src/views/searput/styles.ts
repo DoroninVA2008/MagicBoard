@@ -34,10 +34,10 @@ export const styles = StyleSheet.create({
     margin: 0,
     borderWidth: 0,
     backgroundColor: 'transparent',
-    // @ts-ignore web-only
+    // @ts-expect-error react-native web style prop
     outlineStyle: 'none',
     outlineWidth: 0,
-    // @ts-ignore web-only
+    // @ts-expect-error react-native web style prop
     outlineColor: 'transparent',
     underlineColorAndroid: 'transparent',
     shadowColor: 'transparent',

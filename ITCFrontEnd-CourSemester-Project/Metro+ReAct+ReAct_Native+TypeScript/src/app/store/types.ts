@@ -1,11 +1,11 @@
-import { store } from '@/app/store/store'
-import { rootReducer, slices } from '@/app/store/slices'
+import type { store } from '@/app/store/store'
+import type { rootReducer, slices } from '@/app/store/slices'
 
 export type RootState = ReturnType<typeof rootReducer>
 export type AppDispatch = typeof store.dispatch
 export type SliceName = keyof typeof slices
 
-export type RootStackParamList = {
+export interface RootStackParamList {
   HomeScreen: undefined
   ManagementScreen: {
     id: number

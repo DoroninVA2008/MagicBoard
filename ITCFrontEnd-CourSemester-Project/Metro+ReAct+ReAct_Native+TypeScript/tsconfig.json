@@ -24,7 +24,7 @@
   "skipLibCheck": false,
   "compilerOptions": {
     "baseUrl": ".",
-    "publicUrl": "public",
+    // "publicUrl": "public",
     "strict": true,
     "paths": {
       "@/*": [ "src/*" ],

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { View, Text, TouchableOpacity, Modal, TextInput, Platform } from 'react-native'
 import { BleFeature } from '@/features/ble'
 import { boardTransport } from '@/shared/bluetooth/trans'
-import type { TransportMode } from '@/entities/board/types'
+import type { TransportMode } from '@/features/ble/types'
 import type { Props } from '@/widgets/connection/types'
 import { styles } from '@/shared/bluetooth/styles'
 

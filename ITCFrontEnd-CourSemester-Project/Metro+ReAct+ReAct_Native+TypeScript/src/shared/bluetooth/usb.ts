@@ -29,7 +29,7 @@ class UsbSerialDriver {
     this.writer = selectedPort.writable.getWriter()
 
     if (selectedPort.readable && onData) {
-      this.startReading(selectedPort.readable, onData)
+      void this.startReading(selectedPort.readable, onData)
     }
 
     const info = selectedPort.getInfo?.()

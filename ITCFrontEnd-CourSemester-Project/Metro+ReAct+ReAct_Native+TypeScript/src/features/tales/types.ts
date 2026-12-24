@@ -43,6 +43,6 @@ export interface TalesState {
   error: string | null
 }
 
-export type TalesStackParamList = {
+export interface TalesStackParamList {
   TaleScreen: Tale
 }

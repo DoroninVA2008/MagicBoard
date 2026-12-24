@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { BoardState, BleStatus, BleCommand, TransportMode } from '@/entities/board/types'
+import type { PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit'
+import type { BoardState, BleStatus, BleCommand, TransportMode } from '@/features/ble/types'
 
 const bleInitial: BoardState = {
   status: 'idle',

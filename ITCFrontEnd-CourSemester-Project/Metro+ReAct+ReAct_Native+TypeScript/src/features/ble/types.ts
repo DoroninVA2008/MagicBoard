@@ -1,19 +1,32 @@
-import type { Command, TransportMode } from '@/entities/board/types'
-
-export type BleCommand = 'START' | 'PAUSE' | string
+export type BleCommand = 'START' | 'PAUSE' | (string & {})
 export type BlePatch = Partial<BoardState>
 export type BleStatus = 'idle' | 'scanning' | 'connecting' | 'connected' | 'disconnected' | 'error'
+export type TransportMode = 'bridge' | 'emulator' | 'web-serial'
 
-export type BoardState = {
+export type Command =
+  | 'PING'
+  | 'START'
+  | 'PAUSE'
+  | 'STOP'
+  | 'STATUS'
+  | 'LIMITS'
+  | `MOVE,${number},${number}`
+  | (string & {})
+
+export interface BoardState {
   status: BleStatus
+  transportMode: TransportMode
+  deviceName?: string
   battery: number | null
   progress: number
   duration: number
   isPlaying: boolean
-  deviceName?: string
+  lastCoordinates: string | null
+  lastResponse: string | null
+  errorMessage: string | null
 }
 
-export type BleFeatureState = {
+export interface BleFeatureState {
   ble: BoardState
 }
 

@@ -16,7 +16,9 @@ if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const { LogBox } = require('react-native');
     LogBox?.ignoreAllLogs?.(true);
   } 
-    catch {}
+    catch {
+      // ignore LogBox error on web
+    }
 }
 
 const Index: FC = () => {
@@ -32,5 +34,6 @@ const Index: FC = () => {
       </View>
   )
 }
+
 
 export default Index

@@ -1,6 +1,5 @@
 import { Platform } from 'react-native'
-import type { BoardState, Command, TransportMode } from '@/entities/board/types'
-import type { IBoardTransport } from '@/features/ble/types'
+import type { IBoardTransport, BoardState, Command, TransportMode } from '@/features/ble/types'
 import { usbSerial } from '@/shared/bluetooth/usb'
 
 class BoardTransportService implements IBoardTransport {
@@ -196,7 +195,7 @@ class BoardTransportService implements IBoardTransport {
   }
 
   async sendCommand(cmd: Command): Promise<boolean> {
-    const cleanCmd = cmd.trim() as Command
+    const cleanCmd = cmd.trim()
 
     if (!this.isConnectedFlag) {
       this.emit({ errorMessage: 'Нет соединения с Arduino. Нажмите «Подключиться».' })
@@ -218,9 +217,8 @@ class BoardTransportService implements IBoardTransport {
         return false
       }
     }
-
     // Режим 'bridge' (WebSocket)
-    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+    if (this.ws?.readyState !== WebSocket.OPEN) {
       this.isConnectedFlag = false
       this.emit({ status: 'error', errorMessage: 'Соединение с USB Bridge потеряно' })
       return false

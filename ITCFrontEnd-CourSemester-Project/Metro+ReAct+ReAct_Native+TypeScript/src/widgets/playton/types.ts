@@ -1,4 +1,4 @@
-import type { Command } from '@/entities/board/types'
+import type { Command } from '@/features/ble/types'
 
 interface RoutePoint {
   t: number
