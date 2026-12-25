@@ -84,7 +84,11 @@ export const PlayerButton: FC<PlayerButtonProps> = ({
 
   return (
     <View>
-      <TouchableOpacity style={{ marginHorizontal: 'auto' }} onPress={handlePress}>
+      <TouchableOpacity
+        accessibilityRole="button"
+        style={{ marginHorizontal: 'auto' }}
+        onPress={handlePress}
+      >
         {localPlaying ? <Activeplayer /> : <Inactiveplayer />}
       </TouchableOpacity>
 
